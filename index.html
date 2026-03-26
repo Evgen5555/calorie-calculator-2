@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="NutriCalc — расчёт калорий, БЖУ и воды по формуле Миффлина — Сан Жеора.">
+    <title>NutriCalc — калькулятор калорий и БЖУ</title>
+    <link rel="stylesheet" href="assets/css/theme.css">
+    <link rel="stylesheet" href="assets/css/landing.css">
+</head>
+<body class="page-landing">
+    <header class="landing-nav">
+        <a class="landing-brand" href="index.html">NutriCalc</a>
+        <div class="landing-nav-actions">
+            <div class="theme-switch" role="group" aria-label="Тема оформления">
+                <button type="button" class="theme-switch-btn" data-theme-set="light" aria-pressed="true">Светлая</button>
+                <button type="button" class="theme-switch-btn" data-theme-set="dark" aria-pressed="false">Тёмная</button>
+            </div>
+            <nav class="landing-nav-links" aria-label="Основное меню">
+                <a href="index.html">Главная</a>
+                <a class="btn-primary" href="calculator.html">Калькулятор</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="landing-hero">
+            <div>
+                <h1>Сбалансированное питание начинается с цифр</h1>
+                <p class="lead">
+                    Оцените суточную калорийность, баланс белков, жиров и углеводов и норму воды —
+                    по формуле Миффлина — Сан Жеора. Без регистрации, прямо в браузере.
+                </p>
+                <div class="landing-cta">
+                    <a class="primary" href="calculator.html">Рассчитать калории</a>
+                    <a class="ghost" href="#features">Как это работает</a>
+                </div>
+            </div>
+            <div class="landing-card">
+                <h2>Что вы получите</h2>
+                <p>
+                    Целевые килокалории с учётом пола, возраста, активности и цели (снижение / поддержание / набор),
+                    граммы БЖУ в пропорции 30/30/40, ориентир по воде и расчёт ИМТ с пояснением.
+                </p>
+            </div>
+        </section>
+
+        <section id="features" class="landing-features" aria-labelledby="features-title">
+            <h2 id="features-title" class="visually-hidden">Возможности</h2>
+            <article class="feature-tile">
+                <div class="icon" aria-hidden="true">◎</div>
+                <h3>Точный базовый расчёт</h3>
+                <p>BMR и TDEE, затем корректировка под вашу цель — дефицит или профицит в процентах.</p>
+            </article>
+            <article class="feature-tile">
+                <div class="icon" aria-hidden="true">⚖</div>
+                <h3>БЖУ и вода</h3>
+                <p>Макронутриенты в граммах и примерный объём чистой воды по весу тела.</p>
+            </article>
+            <article class="feature-tile">
+                <div class="icon" aria-hidden="true">☾</div>
+                <h3>Удобная тема</h3>
+                <p>Светлая и тёмная тема сохраняются в браузере для комфортного просмотра.</p>
+            </article>
+        </section>
+    </main>
+
+    <footer class="landing-footer">
+        <p>NutriCalc — демо-проект. Расчёты носят ознакомительный характер; при заболеваниях консультируйтесь с врачом.</p>
+    </footer>
+
+    <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-label="Переключить тему" aria-pressed="false">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12zm0-16a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1zm0 18a1 1 0 0 1-1-1v-1a1 1 0 1 1 2 0v1a1 1 0 0 1-1 1zM5.64 5.64a1 1 0 0 1 1.41 0l.71.71a1 1 0 1 1-1.41 1.41l-.71-.71a1 1 0 0 1 0-1.41zM18.36 18.36a1 1 0 0 1-1.41 0l-.71-.71a1 1 0 1 1 1.41-1.41l.71.71a1 1 0 0 1 0 1.41zM4 12a1 1 0 0 1 1-1h1a1 1 0 1 1 0 2H5a1 1 0 0 1-1-1zm14 0a1 1 0 0 1 1-1h1a1 1 0 1 1 0 2h-1a1 1 0 0 1-1-1zM5.64 18.36a1 1 0 0 1 0-1.41l.71-.71a1 1 0 1 1 1.41 1.41l-.71.71a1 1 0 0 1-1.41 0zM16.24 7.76a1 1 0 0 1 0-1.41l.71-.71a1 1 0 1 1 1.41 1.41l-.71.71a1 1 0 0 1-1.41 0z"/></svg>
+    </button>
+
+    <script src="assets/js/theme.js" defer></script>
+</body>
+</html>

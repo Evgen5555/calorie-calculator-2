@@ -1,0 +1,84 @@
+/* Общие переменные и переключение темы — NutriCalc */
+:root {
+    --primary: #8b5cf6;
+    --primary-dark: #7c3aed;
+    --success: #10b981;
+    --danger: #ef4444;
+    --warning: #f59e0b;
+    --info: #0ea5e9;
+    --theme-btn-bg: #1e293b;
+    --theme-btn-text: #fff;
+}
+
+body.dark-theme {
+    --primary: #a855f7;
+    --primary-dark: #9333ea;
+    --theme-btn-bg: #fff;
+    --theme-btn-text: #1e293b;
+}
+
+.theme-toggle-btn {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background-color: var(--theme-btn-bg);
+    color: var(--theme-btn-text);
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    transition: all 0.3s ease, background-color 0.4s ease, color 0.4s ease;
+}
+
+.theme-toggle-btn:hover {
+    transform: scale(1.15) rotate(-15deg);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.theme-toggle-btn svg {
+    width: 26px;
+    height: 26px;
+    fill: currentColor;
+    position: absolute;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.theme-toggle-btn .icon-sun {
+    opacity: 0;
+    transform: scale(0.5);
+}
+
+.theme-toggle-btn .icon-moon {
+    opacity: 1;
+    transform: scale(1);
+}
+
+body.dark-theme .theme-toggle-btn .icon-sun {
+    opacity: 1;
+    transform: scale(1);
+}
+
+body.dark-theme .theme-toggle-btn .icon-moon {
+    opacity: 0;
+    transform: scale(0.5);
+}
+
+@media (max-width: 550px) {
+    .theme-toggle-btn {
+        width: 50px;
+        height: 50px;
+        bottom: 15px;
+        right: 15px;
+    }
+
+    .theme-toggle-btn svg {
+        width: 22px;
+        height: 22px;
+    }
+}

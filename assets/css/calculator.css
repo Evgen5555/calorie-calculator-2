@@ -1,0 +1,439 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&display=swap');
+
+body.page-calculator {
+    --bg-overlay: rgba(0, 0, 0, 0.68);
+    --bg-image: url('../../Gemini_Generated_Image_6jwx8n6jwx8n6jwx.jpg');
+    --container-bg: rgba(255, 255, 255, 0.92);
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --input-bg: #fff;
+    --input-border: #e2e8f0;
+    --toggle-bg: #f1f5f9;
+    --card-bg: rgba(248, 250, 252, 0.85);
+    --table-border: #e2e8f0;
+    --table-hover: #f8fafc;
+}
+
+body.page-calculator.dark-theme {
+    --bg-overlay: rgba(0, 0, 0, 0.86);
+    --container-bg: rgba(15, 23, 42, 0.92);
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --input-bg: #1e293b;
+    --input-border: #334155;
+    --toggle-bg: #1e293b;
+    --card-bg: rgba(30, 41, 59, 0.8);
+    --table-border: #334155;
+    --table-hover: rgba(255, 255, 255, 0.05);
+}
+
+body.page-calculator {
+    font-family: system-ui, -apple-system, sans-serif;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: var(--text-main);
+    position: relative;
+    background: #0b1220;
+    transition: color 0.4s ease;
+}
+
+body.page-calculator::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: var(--bg-image);
+    background-size: cover;
+    background-position: center;
+    filter: blur(18px);
+    transform: scale(1.06);
+    z-index: -2;
+}
+
+body.page-calculator::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(var(--bg-overlay), var(--bg-overlay));
+    z-index: -1;
+}
+
+.page-calculator .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.page-calculator .back-link:hover {
+    color: var(--primary);
+}
+
+.page-calculator .container {
+    width: 100%;
+    max-width: 650px;
+    background: var(--container-bg);
+    backdrop-filter: blur(8px);
+    padding: 35px;
+    border-radius: 24px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    transition: background 0.4s ease, border-color 0.4s ease;
+    box-sizing: border-box;
+}
+
+.page-calculator h1 {
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 25px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(1.35rem, 4vw, 32px);
+    color: var(--primary);
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.page-calculator .grid-inputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.page-calculator .full-width {
+    grid-column: 1 / -1;
+}
+
+.page-calculator label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.page-calculator input,
+.page-calculator select {
+    width: 100%;
+    padding: 16px;
+    border: 2px solid var(--input-border);
+    border-radius: 12px;
+    font-size: 16px;
+    box-sizing: border-box;
+    background-color: var(--input-bg);
+    color: var(--text-main);
+    transition: all 0.2s ease, background-color 0.4s ease, border-color 0.4s ease, color 0.4s ease;
+    font-weight: 500;
+}
+
+.page-calculator input:focus,
+.page-calculator select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.15);
+}
+
+.page-calculator .gender-toggle {
+    display: flex;
+    background: var(--toggle-bg);
+    padding: 5px;
+    border-radius: 14px;
+    margin-bottom: 20px;
+    transition: background 0.4s ease;
+}
+
+.page-calculator .gender-toggle label {
+    flex: 1;
+    text-align: center;
+    padding: 12px;
+    margin: 0;
+    cursor: pointer;
+    border-radius: 10px;
+    transition: 0.2s ease;
+}
+
+.page-calculator .gender-toggle input {
+    display: none;
+}
+
+.page-calculator .gender-toggle span {
+    display: block;
+    padding: 0;
+    border-radius: 9px;
+    transition: color 0.2s;
+    color: var(--text-muted);
+    font-weight: 700;
+    font-size: 14px;
+    text-transform: uppercase;
+}
+
+.page-calculator .gender-toggle input:checked + span {
+    background: var(--container-bg);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    color: var(--primary);
+    padding: 12px;
+    margin: -12px;
+}
+
+.page-calculator button.calc-btn {
+    width: 100%;
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 20px;
+    border-radius: 16px;
+    font-size: 18px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.3s ease;
+    box-shadow: 0 10px 25px -6px rgba(139, 92, 246, 0.5);
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.page-calculator button.calc-btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px -5px rgba(139, 92, 246, 0.6);
+}
+
+.page-calculator #results-section {
+    display: none;
+    margin-top: 35px;
+    animation: calcFadeIn 0.5s ease;
+    border-top: 2px solid var(--input-border);
+    padding-top: 30px;
+}
+
+.page-calculator #results-section.is-visible {
+    display: block;
+}
+
+@keyframes calcFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.page-calculator .result-group {
+    margin-bottom: 25px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid var(--input-border);
+}
+
+.page-calculator .result-group:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.page-calculator .result-title {
+    font-size: 15px;
+    text-transform: uppercase;
+    font-weight: 800;
+    color: var(--text-main);
+    margin-bottom: 5px;
+    letter-spacing: 0.7px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.page-calculator .helper-text {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 15px;
+    font-weight: 600;
+    opacity: 0.9;
+}
+
+.page-calculator .flex-cards.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.page-calculator .flex-cards.grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.page-calculator .stat-card {
+    background: var(--card-bg);
+    padding: 18px;
+    border-radius: 18px;
+    text-align: center;
+    transition: background 0.4s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border: 1px solid transparent;
+}
+
+.page-calculator .stat-card.highlight {
+    background: rgba(139, 92, 246, 0.05);
+    border-color: rgba(139, 92, 246, 0.25);
+}
+
+.page-calculator .stat-card.water {
+    background: rgba(14, 165, 233, 0.05);
+    border-color: rgba(14, 165, 233, 0.25);
+}
+
+.page-calculator .stat-val {
+    font-size: 26px;
+    font-weight: 800;
+    margin-bottom: 4px;
+    color: var(--text-main);
+    transition: color 0.4s ease;
+}
+
+.page-calculator .highlight .stat-val {
+    color: var(--primary);
+    font-size: 32px;
+}
+
+.page-calculator .water .stat-val {
+    color: var(--info);
+}
+
+.page-calculator .stat-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 700;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+}
+
+.page-calculator .stat-subtext {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 6px;
+    font-weight: 500;
+}
+
+.page-calculator .bmi-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 15px;
+}
+
+.page-calculator .bmi-badge {
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.page-calculator .bmi-normal {
+    background: rgba(16, 185, 129, 0.15);
+    color: var(--success);
+}
+
+.page-calculator .bmi-warn {
+    background: rgba(245, 158, 11, 0.15);
+    color: var(--warning);
+}
+
+.page-calculator .bmi-danger {
+    background: rgba(239, 68, 68, 0.15);
+    color: var(--danger);
+}
+
+.page-calculator .beautiful-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-top: 15px;
+    font-size: 14px;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--table-border);
+}
+
+.page-calculator .beautiful-table th,
+.page-calculator .beautiful-table td {
+    padding: 14px 18px;
+    text-align: left;
+    transition: background 0.3s;
+}
+
+.page-calculator .beautiful-table th {
+    background: var(--card-bg);
+    font-weight: 800;
+    color: var(--text-main);
+    border-bottom: 1px solid var(--table-border);
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 0.7px;
+}
+
+.page-calculator .beautiful-table tr td {
+    border-bottom: 1px solid var(--table-border);
+    color: var(--text-main);
+    font-weight: 500;
+}
+
+.page-calculator .beautiful-table tr:last-child td {
+    border-bottom: none;
+}
+
+.page-calculator .beautiful-table tbody tr:hover td {
+    background: var(--table-hover);
+}
+
+.page-calculator #res-weight-target {
+    margin-top: 15px;
+    padding: 18px;
+    border-radius: 14px;
+    font-size: 15px;
+    line-height: 1.6;
+    text-align: center;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    background: rgba(139, 92, 246, 0.08);
+    border: 1px solid rgba(139, 92, 246, 0.2);
+    color: var(--text-main);
+}
+
+@media (max-width: 550px) {
+    .page-calculator .container {
+        padding: 25px;
+        border-radius: 20px;
+    }
+
+    .page-calculator .grid-inputs {
+        grid-template-columns: 1fr;
+    }
+
+    .page-calculator .flex-cards.grid-3,
+    .page-calculator .flex-cards.grid-2 {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .page-calculator .beautiful-table th,
+    .page-calculator .beautiful-table td {
+        padding: 12px;
+        font-size: 13px;
+    }
+}

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Калькулятор калорий по формуле Миффлина — Сан Жеора: БЖУ, вода, ИМТ.">
+    <title>Калькулятор калорий — NutriCalc</title>
+    <link rel="stylesheet" href="assets/css/theme.css">
+    <link rel="stylesheet" href="assets/css/calculator.css">
+</head>
+<body class="page-calculator">
+    <div class="container">
+        <a class="back-link" href="index.html">← На главную</a>
+
+        <h1>Самый точный калькулятор калорий 2026 года</h1>
+
+        <form id="calc-form">
+            <div class="gender-toggle">
+                <label><input type="radio" name="gender" value="male" checked> <span>Мужчина</span></label>
+                <label><input type="radio" name="gender" value="female"> <span>Женщина</span></label>
+            </div>
+
+            <div class="grid-inputs">
+                <div>
+                    <label for="weight">Вес (кг)</label>
+                    <input type="text" id="weight" name="weight" placeholder="Например: 65.5" required autocomplete="off">
+                </div>
+                <div>
+                    <label for="height">Рост (см)</label>
+                    <input type="text" id="height" name="height" placeholder="Например: 170" required autocomplete="off">
+                </div>
+                <div>
+                    <label for="age">Возраст (лет)</label>
+                    <input type="text" id="age" name="age" placeholder="25" required autocomplete="off">
+                </div>
+                <div>
+                    <label for="activity">Активность</label>
+                    <select id="activity" name="activity">
+                        <option value="1.2">Сидячий (офис, без спорта)</option>
+                        <option value="1.375">Лёгкая (тренировки 1–2 раз/нед)</option>
+                        <option value="1.55">Средняя (тренировки 3–5 раз/нед)</option>
+                        <option value="1.725">Высокая (тренировки 6–7 раз/нед)</option>
+                    </select>
+                </div>
+                <div class="full-width">
+                    <label for="goal">Ваша цель</label>
+                    <select id="goal" name="goal">
+                        <option value="loss">Снижение веса (дефицит 20%)</option>
+                        <option value="maintain" selected>Поддержание формы</option>
+                        <option value="gain">Набор массы (профицит 15%)</option>
+                    </select>
+                </div>
+            </div>
+
+            <button type="submit" class="calc-btn">Рассчитать</button>
+        </form>
+
+        <div id="results-section">
+            <div class="result-group">
+                <div class="result-title">Суточная норма</div>
+                <div class="flex-cards grid-2">
+                    <div class="stat-card highlight">
+                        <span class="stat-val" id="res-calories">0</span>
+                        <span class="stat-label">Ккал в день</span>
+                    </div>
+                    <div class="stat-card water">
+                        <span class="stat-val" id="res-water">0 <span style="font-size: 16px">мл</span></span>
+                        <span class="stat-label">Чистой воды</span>
+                        <div class="stat-subtext">Ориентир: 33 мл на 1 кг веса</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="result-group">
+                <div class="result-title">Баланс БЖУ (30/30/40)</div>
+                <div class="helper-text">1 г белка = 4 ккал, 1 г жира = 9 ккал, 1 г углеводов = 4 ккал</div>
+                <div class="flex-cards grid-3">
+                    <div class="stat-card">
+                        <span class="stat-val" id="res-protein">0г</span>
+                        <span class="stat-label">Белки</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-val" id="res-fat">0г</span>
+                        <span class="stat-label">Жиры</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-val" id="res-carbs">0г</span>
+                        <span class="stat-label">Углеводы</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="result-group">
+                <div class="result-title">Базовый обмен и расход</div>
+                <table class="beautiful-table">
+                    <thead>
+                        <tr>
+                            <th>Показатель</th>
+                            <th>Значение</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Базовый обмен (BMR)</td>
+                            <td id="res-bmr">—</td>
+                        </tr>
+                        <tr>
+                            <td>Суточный расход (TDEE)</td>
+                            <td id="res-tdee">—</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="result-group">
+                <div class="result-title">Индекс массы тела (ИМТ)</div>
+                <div class="helper-text">Формула ВОЗ: вес (кг) / рост (м)²</div>
+
+                <div class="bmi-header">
+                    <span style="font-size: 42px; font-weight: 800; color: var(--primary); transition: color 0.4s ease;" id="res-bmi">0.0</span>
+                    <div id="res-bmi-badge" class="bmi-badge bmi-normal">Норма</div>
+                </div>
+
+                <div id="res-weight-target"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/calculator.js" defer></script>
+</body>
+</html>
